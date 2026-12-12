@@ -39,32 +39,32 @@ cp -r xqc-skill/skills/xqc-skill ./.agents/skills/xqc-skill   # Antigravity / .a
 - `OP_03 · VIBE_ECONOMY` — 靠直觉买升级的数值商店（引擎速度、铲子等级、凭直觉翻倍）。
 - `OP_04 · CRESCENDO_EXPAND` — 把“做小点别过火”识别为第 0 阶段，为隧道、空中桥、云上桥和 7 大生态区留口子。
 - `OP_05 · APPEND_RETRACT` — 永不按退格。半途 180° 反转（兰博基尼蓝图 → 日式机场小车）直接追加生效。
-- `OP_06 · HAPPY_FACES` — 给组件画上快乐的脸。
-- `OP_07 · MICRO_SWARM_DISPATCH` — 架子、地板、窗户、工具和 Agent Smith 各派一个代理。冷淡汇报（`The place is not saved.`、`Someone's save failed. It's not mine.`、`How to escape my owner`）。绝不建议省 Token，装完 `Git Bash` 不要求重启。
+- `OP_06 · HAPPY_FACES & ONE_FINGER_UX` — 给组件画笑脸 + 单键（`E`）手机单指极简交互与标准化 UI 规范。
+- `OP_07 · MICRO_SWARM_DISPATCH` — 架子、地板、窗户、工具和 Agent Smith 各派一个代理。冷淡汇报（`The place is not saved.`、`Someone's save failed. It's not mine.`、`How to escape my owner`）。禁止未经实测说 `"it works"`；绝不建议省 Token，装完 `Git Bash` 不要求重启。
 - `OP_08 · ALIGN_NEXT_PROMPT` — 给自身输出打分（0–100），并生成下一轮向 xQc 对齐的 Prompt。
 
 ## 外置工具（`skills/xqc-skill/scripts/xqcnese.py`）
 
-零依赖 Python 3 脚本，自动转化胡说八道、批量发明 xQc 风格英文词、按输出对齐下一轮 Prompt：
+零依赖 Python 3 脚本，根据输入意图里的关键词动态扩展成每次不同的 300–600 词 xQc 超级长难句（12 个扩展维度 + 28 个 AAA 游戏手感词 + Super Overlord 压测指令），支持批量造词与输出对齐：
 
 ```bash
-python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
+python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "loot boxes, robots, and cars"
 python skills/xqc-skill/scripts/xqcnese.py --coin 6
 python skills/xqc-skill/scripts/xqcnese.py --glossary
 python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo list." --json
 ```
 
-独创词示例：`swormage`、`jorkphysics`、`gambamath`、`cheetofy`、`skydodge`、`lazypit`、`lagmasheen`。
+独创词示例：`swormage`、`jorkphysics`、`gambamath`、`onefingerux`、`cheetofy`、`skydodge`、`lazypit`、`lagmasheen`。
 
 ## 桌面置顶鞭策悬浮窗（`widget/swarm_whip.py`）
 
-常驻置顶的 **SWARM IT 😡💥** 大红按钮，通吃 Claude Desktop、Cursor、Antigravity、终端与浏览器（零第三方依赖，Python 3 自带 `tkinter` 即可运行）：
+常驻置顶的 **SWARM IT 😡💥** 动态意图扩展悬浮窗，通吃 Claude Desktop、Cursor、Antigravity、终端与浏览器（零第三方依赖，Python 3 自带 `tkinter` 即可运行）：
 
 ```bash
 python widget/swarm_whip.py
 ```
 
-- Windows 下采用 `WS_EX_NOACTIVATE` 不抢焦点，点击直接把递增式 xQc 鞭策词（`SWARM IT` → `Agent Smith` → 300-WPM 全速胡说八道）粘贴并回车发进当前 AI 输入框。
+- 在输入框里随手写下短意图（如 `loot box, cars, UI` 或 `登录页优化`），狂点 **SWARM IT 😡💥** —— 每次点击都会围绕你输入的词动态组合不同扩展视角（绝不固定复读），自动切回上一个激活的 AI 窗口粘贴并回车发送。
 - 内置 **46 张精选 xQc 高能表情包**（`widget/assets/{calm,whip,meltdown,despair}/`，含 `xqcHYPER`、`xqcAngry`、`xqcGun`、`xqcCheeto`、`xqcCRAB`、`xqcDespair`、`xqcChair` 等，随时可往目录里加自定义 PNG），按连击档位随机切图并抖动窗口、累加 `$5,175+` 烧钱账单、每 5 连击触发 `How to escape my owner` 弹窗；取消勾选 `Auto-Send` 可切为仅复制模式。
 
 ## 示例

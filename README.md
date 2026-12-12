@@ -39,32 +39,32 @@ cp -r xqc-skill/skills/xqc-skill ./.agents/skills/xqc-skill   # Antigravity / .a
 - `OP_03 · VIBE_ECONOMY` — Intuition-driven upgrade shops (`Engine Speed`, shovel tiers, gut-feel multipliers).
 - `OP_04 · CRESCENDO_EXPAND` — Treats *"keep it small"* as Phase 0; leaves room for tunnels, sky bridges, cloud bridges, and 7+ biomes.
 - `OP_05 · APPEND_RETRACT` — Never backspaces. Handles mid-sentence 180° pivots (Lamborghini blueprints → Japanese GTA airport loaders) as append-only updates.
-- `OP_06 · HAPPY_FACES` — Adds smiling faces to components.
-- `OP_07 · MICRO_SWARM_DISPATCH` — Separate agents for the shelf, floor, windows, tools, and Agent Smith. Dry status notes (`The place is not saved.`, `Someone's save failed. It's not mine.`, `How to escape my owner`). Never suggests saving tokens or restarting after `Git Bash`.
+- `OP_06 · HAPPY_FACES & ONE_FINGER_UX` — Smiling faces on components + single-button (`E`) one-finger mobile UX and standardized UI conventions.
+- `OP_07 · MICRO_SWARM_DISPATCH` — Separate agents for the shelf, floor, windows, tools, and Agent Smith. Dry status notes (`The place is not saved.`, `Someone's save failed. It's not mine.`, `How to escape my owner`). Never says `"it works"` without empirical verification; never suggests saving tokens or restarting after `Git Bash`.
 - `OP_08 · ALIGN_NEXT_PROMPT` — Scores the Agent's own output (`0–100`) and generates the next xQc-aligned prompt.
 
 ## External Tool (`skills/xqc-skill/scripts/xqcnese.py`)
 
-Zero dependencies (Python 3). Converts clean text to 300-WPM xQcnese gibberish, coins xQc-style English words, and aligns Agent outputs:
+Zero dependencies (Python 3). Dynamically expands any short intent into a different 300–600 word xQc super-rant every run (12 combinatorial angles + 28 AAA game-feel terms + Super Overlord fuzzing directives), coins xQc-style English words, and aligns Agent outputs:
 
 ```bash
-python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
+python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "loot boxes, robots, and cars"
 python skills/xqc-skill/scripts/xqcnese.py --coin 6
 python skills/xqc-skill/scripts/xqcnese.py --glossary
 python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo list." --json
 ```
 
-Sample coined words: `swormage`, `jorkphysics`, `gambamath`, `cheetofy`, `skydodge`, `lazypit`, `lagmasheen`.
+Sample coined words: `swormage`, `jorkphysics`, `gambamath`, `onefingerux`, `cheetofy`, `skydodge`, `lazypit`, `lagmasheen`.
 
 ## Desktop Floating Widget (`widget/swarm_whip.py`)
 
-Always-on-top **SWARM IT 😡💥** button for Claude Desktop, Cursor, Antigravity, terminals, and browsers (zero dependencies, Python 3 + built-in `tkinter`):
+Always-on-top **SWARM IT 😡💥** dynamic intent expander for Claude Desktop, Cursor, Antigravity, terminals, and browsers (zero dependencies, Python 3 + built-in `tkinter`):
 
 ```bash
 python widget/swarm_whip.py
 ```
 
-- Uses `WS_EX_NOACTIVATE` on Windows so clicking never steals focus — copies and auto-sends escalating xQc whip prompts (`SWARM IT` → `Agent Smith` → full 300-WPM `xqcnese` meltdown) straight into your active AI window.
+- Type a short intent (e.g. `loot box, cars, UI`) and click **SWARM IT 😡💥** repeatedly — every click dynamically expands the words inside your intent across different combinations of 12 xQc/Overlord angles (never fixed canned lines), refocuses your last active AI window, and pastes + sends.
 - Cycles through **46 curated xQc reaction emotes** (`widget/assets/{calm,whip,meltdown,despair}/` — `xqcHYPER`, `xqcAngry`, `xqcGun`, `xqcCheeto`, `xqcCRAB`, `xqcDespair`, `xqcChair`, etc.; drop in extra PNGs anytime), shakes on click, tracks simulated `$5,175+` spend, and flashes `How to escape my owner` every 5th hit. Uncheck `Auto-Send` for clipboard-only mode.
 
 ## Example
