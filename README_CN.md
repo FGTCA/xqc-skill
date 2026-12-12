@@ -56,6 +56,17 @@ python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo lis
 
 独创词示例：`swormage`、`jorkphysics`、`gambamath`、`cheetofy`、`skydodge`、`lazypit`、`lagmasheen`。
 
+## 桌面置顶鞭策悬浮窗（`widget/swarm_whip.py`）
+
+常驻置顶的 **SWARM IT 😡💥** 大红按钮，通吃 Claude Desktop、Cursor、Antigravity、终端与浏览器（零第三方依赖，Python 3 自带 `tkinter` 即可运行）：
+
+```bash
+python widget/swarm_whip.py
+```
+
+- Windows 下采用 `WS_EX_NOACTIVATE` 不抢焦点，点击直接把递增式 xQc 鞭策词（`SWARM IT` → `Agent Smith` → 300-WPM 全速胡说八道）粘贴并回车发进当前 AI 输入框。
+- 内置 4 张 xQc 表情包按连击档位实时切换，带窗口抖动、`$5,175+` 烧钱计数与每 5 连击触发 `How to escape my owner` 弹窗；取消勾选 `Auto-Send` 可切为仅复制模式。
+
 ## 示例
 
 见 [examples/todo-app-vibeslop.md](./examples/todo-app-vibeslop.md)。

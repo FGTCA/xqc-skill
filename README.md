@@ -56,6 +56,17 @@ python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo lis
 
 Sample coined words: `swormage`, `jorkphysics`, `gambamath`, `cheetofy`, `skydodge`, `lazypit`, `lagmasheen`.
 
+## Desktop Floating Widget (`widget/swarm_whip.py`)
+
+Always-on-top **SWARM IT 😡💥** button for Claude Desktop, Cursor, Antigravity, terminals, and browsers (zero dependencies, Python 3 + built-in `tkinter`):
+
+```bash
+python widget/swarm_whip.py
+```
+
+- Uses `WS_EX_NOACTIVATE` on Windows so clicking never steals focus — copies and auto-sends escalating xQc whip prompts (`SWARM IT` → `Agent Smith` → full 300-WPM `xqcnese` meltdown) straight into your active AI window.
+- Cycles xQc reaction portraits by combo tier, shakes on click, tracks simulated `$5,175+` spend, and flashes `How to escape my owner` every 5th hit. Uncheck `Auto-Send` for clipboard-only mode.
+
 ## Example
 
 See [examples/todo-app-vibeslop.md](./examples/todo-app-vibeslop.md).
