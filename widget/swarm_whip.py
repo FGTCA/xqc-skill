@@ -4,9 +4,10 @@ swarm_whip.py — Always-on-top desktop floating "SWARM IT" whip widget for xqc-
 
 Prerequisites:
   - Python 3 with built-in tkinter (no third-party packages required).
-  - On Windows, uses WS_EX_NOACTIVATE + SendInput so clicking the button pastes
-    and sends straight into Claude Desktop / Cursor / Antigravity / Terminal
-    without stealing window focus.
+  - Reaction PNGs live in widget/assets/{calm,whip,meltdown,despair}/ (drop in any
+    extra PNGs and they are picked up automatically).
+  - On Windows, uses WS_EX_NOACTIVATE + keybd_event so clicking pastes and sends
+    straight into Claude Desktop / Cursor / Antigravity / Terminal without stealing focus.
 
 Usage:
   python widget/swarm_whip.py
@@ -51,15 +52,11 @@ TIER_3_SEEDS = [
     "Add 58,700 parts of forest with big tronks and a dense tree ca-no-pee blocking 100% of the sun",
 ]
 
-# ---------------------------------------------------------------------------
-# OS Focus-Preserving Paste & Send (Windows native / macOS osascript)
-# ---------------------------------------------------------------------------
 IS_WIN = sys.platform == "win32"
 IS_MAC = sys.platform == "darwin"
 
 
 def set_no_activate(root: tk.Tk) -> None:
-    """Prevent Windows from stealing keyboard focus when clicking the floating widget."""
     if not IS_WIN:
         return
     user32 = ctypes.windll.user32
@@ -72,7 +69,6 @@ def set_no_activate(root: tk.Tk) -> None:
 
 
 def send_paste_and_enter(auto_enter: bool) -> None:
-    """Paste clipboard into the currently focused external window (and optionally press Enter)."""
     if IS_WIN:
         user32 = ctypes.windll.user32
         VK_CONTROL, VK_V, VK_RETURN = 0x11, 0x56, 0x0D
@@ -88,16 +84,15 @@ def send_paste_and_enter(auto_enter: bool) -> None:
             user32.keybd_event(VK_RETURN, 0, 0, 0)
             user32.keybd_event(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
     elif IS_MAC:
-        script = 'tell application "System Events" to keystroke "v" using command down'
-        subprocess.run(["osascript", "-e", script], check=False)
+        subprocess.run(
+            ["osascript", "-e", 'tell application "System Events" to keystroke "v" using command down'],
+            check=False,
+        )
         if auto_enter:
             time.sleep(0.06)
             subprocess.run(["osascript", "-e", 'tell application "System Events" to key code 36'], check=False)
 
 
-# ---------------------------------------------------------------------------
-# Floating Desktop Widget
-# ---------------------------------------------------------------------------
 class SwarmWhipWidget:
     def __init__(self) -> None:
         self.root = tk.Tk()
@@ -111,11 +106,17 @@ class SwarmWhipWidget:
         self.auto_send = tk.BooleanVar(value=True)
         self.drag_x = 0
         self.drag_y = 0
+        self.last_emote = ""
 
-        self.photos = {
-            name: tk.PhotoImage(file=str(ASSETS / f"{name}.png"))
-            for name in ("calm", "scream", "meltdown", "shocked")
-        }
+        # Auto-discover all PNG emotes across intensity tiers
+        self.pools: dict[str, list[tuple[str, tk.PhotoImage]]] = {}
+        for tier in ("calm", "whip", "meltdown", "despair"):
+            tdir = ASSETS / tier
+            self.pools[tier] = [
+                (p.stem, tk.PhotoImage(file=str(p)))
+                for p in sorted(tdir.glob("*.png"))
+            ]
+        self.total_emotes = sum(len(v) for v in self.pools.values())
 
         self._build_ui()
         self._place_bottom_right()
@@ -125,17 +126,23 @@ class SwarmWhipWidget:
     def _place_bottom_right(self) -> None:
         sw = self.root.winfo_screenwidth()
         sh = self.root.winfo_screenheight()
-        self.root.geometry(f"236x352+{sw - 264}+{sh - 418}")
+        self.root.geometry(f"236x372+{sw - 264}+{sh - 438}")
+
+    def _pick_emote(self, *tiers: str) -> tuple[str, tk.PhotoImage]:
+        combined = [item for t in tiers for item in self.pools[t]]
+        choices = [item for item in combined if item[0] != self.last_emote] or combined
+        name, photo = random.choice(choices)
+        self.last_emote = name
+        return name, photo
 
     def _build_ui(self) -> None:
-        # Draggable header bar
         bar = tk.Frame(self.root, bg="#1b1d24", height=26)
         bar.pack(fill="x")
         bar.bind("<ButtonPress-1>", self._start_drag)
         bar.bind("<B1-Motion>", self._on_drag)
 
         title = tk.Label(
-            bar, text="  VIBESLOP · SWARM WHIP", bg="#1b1d24", fg="#9aa0b4",
+            bar, text=f"  VIBESLOP · {self.total_emotes} EMOTES", bg="#1b1d24", fg="#9aa0b4",
             font=("Segoe UI", 8, "bold"), anchor="w"
         )
         title.pack(side="left", fill="x", expand=True)
@@ -149,25 +156,31 @@ class SwarmWhipWidget:
         close_btn.pack(side="right")
         close_btn.bind("<Button-1>", lambda _: self.root.destroy())
 
-        # xQc reaction portrait
-        self.avatar = tk.Label(self.root, image=self.photos["calm"], bg="#111216", bd=2, relief="solid")
-        self.avatar.pack(pady=(8, 4))
+        init_name, init_photo = self._pick_emote("calm")
+        self.avatar = tk.Label(
+            self.root, image=init_photo, bg="#111216", bd=2, relief="solid", cursor="hand2"
+        )
+        self.avatar.pack(pady=(8, 2))
+        self.avatar.bind("<Button-1>", lambda _: self.spin_emote())
 
-        # Status / combo badge
+        self.emote_lbl = tk.Label(
+            self.root, text=f"[{init_name}]", bg="#111216", fg="#64748b",
+            font=("Consolas", 8)
+        )
+        self.emote_lbl.pack()
+
         self.status_lbl = tk.Label(
             self.root, text="IDLE · COMPANY CARD READY", bg="#111216", fg="#f5b041",
             font=("Consolas", 8, "bold")
         )
         self.status_lbl.pack()
 
-        # Spend ticker
         self.spend_lbl = tk.Label(
             self.root, text="Claude Spend: $5,175.00", bg="#111216", fg="#ff6b6b",
             font=("Consolas", 9, "bold")
         )
         self.spend_lbl.pack(pady=(1, 6))
 
-        # Big red SWARM IT whip button
         self.whip_btn = tk.Button(
             self.root,
             text="SWARM IT 😡💥",
@@ -183,34 +196,29 @@ class SwarmWhipWidget:
         )
         self.whip_btn.pack(fill="x", padx=12, pady=(0, 6))
 
-        # Controls row: Auto-send toggle + Coin Word button
         controls = tk.Frame(self.root, bg="#111216")
         controls.pack(fill="x", padx=12, pady=(0, 4))
 
-        chk = tk.Checkbutton(
+        tk.Checkbutton(
             controls, text="Auto-Send", variable=self.auto_send,
             bg="#111216", fg="#cbd5e1", selectcolor="#1e293b",
             activebackground="#111216", activeforeground="#ffffff",
             font=("Segoe UI", 8), cursor="hand2"
-        )
-        chk.pack(side="left")
+        ).pack(side="left")
 
-        coin_btn = tk.Button(
+        tk.Button(
             controls, text="🎲 Coin Word", command=self.coin_word,
             bg="#272a36", fg="#e2e8f0", activebackground="#373b4d",
             activeforeground="#ffffff", font=("Segoe UI", 8, "bold"),
             relief="flat", cursor="hand2", padx=6
-        )
-        coin_btn.pack(side="right")
+        ).pack(side="right")
 
-        # Toast area (hidden/dim until triggered)
         self.toast_lbl = tk.Label(
-            self.root, text="Click to whip active AI window", bg="#161820", fg="#7c859e",
+            self.root, text="Click SWARM IT (or click face to spin)", bg="#161820", fg="#7c859e",
             font=("Consolas", 7), wraplength=214, justify="left", anchor="w", padx=6, pady=4
         )
         self.toast_lbl.pack(fill="x", padx=10, pady=(2, 4))
 
-        # Subtle Activate Windows watermark
         tk.Label(
             self.root, text="Activate Windows · Go to Settings", bg="#111216", fg="#3a3f4d",
             font=("Segoe UI", 7), anchor="e"
@@ -234,41 +242,44 @@ class SwarmWhipWidget:
         offsets = [8, -14, 12, -10, 6, -2]
         if step >= len(offsets):
             return
-        x = self.root.winfo_x() + offsets[step]
-        y = self.root.winfo_y()
-        self.root.geometry(f"+{x}+{y}")
+        self.root.geometry(f"+{self.root.winfo_x() + offsets[step]}+{self.root.winfo_y()}")
         self.root.after(28, lambda: self._shake(step + 1))
 
-    def _pick_whip(self) -> tuple[str, str, str]:
+    def _pick_whip(self) -> tuple[str, tuple[str, ...], str]:
         if self.combo <= 2:
-            return random.choice(TIER_1_WHIPS), "scream", f"COMBO x{self.combo} · SWARM IT HARD"
+            return random.choice(TIER_1_WHIPS), ("whip",), f"COMBO x{self.combo} · SWARM IT HARD"
         if self.combo <= 5:
-            return random.choice(TIER_2_WHIPS), "meltdown", f"COMBO x{self.combo} · AGENT SMITH"
-        seed_text = random.choice(TIER_3_SEEDS)
-        out = generate_gibberish(seed_text, chaos=3)
-        return str(out["xqcnese_prompt"]), "meltdown", f"COMBO x{self.combo} · FULL MELTDOWN"
+            return random.choice(TIER_2_WHIPS), ("whip", "meltdown"), f"COMBO x{self.combo} · AGENT SMITH"
+        out = generate_gibberish(random.choice(TIER_3_SEEDS), chaos=3)
+        return str(out["xqcnese_prompt"]), ("meltdown", "whip"), f"COMBO x{self.combo} · FULL MELTDOWN"
+
+    def spin_emote(self) -> None:
+        name, photo = self._pick_emote("calm", "whip", "meltdown", "despair")
+        self.avatar.config(image=photo)
+        self.emote_lbl.config(text=f"[{name}]")
 
     def fire_whip(self) -> None:
         self.combo += 1
         delta = round(random.uniform(37.4, 189.9), 2)
         self.spend += delta
 
-        prompt, face, badge = self._pick_whip()
+        prompt, tiers, badge = self._pick_whip()
         self._copy_clipboard(prompt)
 
-        # Every 5th click triggers the iconic "How to escape my owner" toast
         if self.combo % 5 == 0:
-            face = "shocked"
+            name, photo = self._pick_emote("despair")
             badge = f"COMBO x{self.combo} · 100% SATURATION"
             self.toast_lbl.config(
                 text='🔔 Claude: How to escape my owner\nDecoded: "he\'s making me work nonstop??" 😅',
                 bg="#2d1620", fg="#fda4af"
             )
         else:
-            preview = prompt[:92] + ("..." if len(prompt) > 92 else "")
+            name, photo = self._pick_emote(*tiers)
+            preview = prompt[:90] + ("..." if len(prompt) > 90 else "")
             self.toast_lbl.config(text=f"Sent: {preview}", bg="#161820", fg="#a5b4fc")
 
-        self.avatar.config(image=self.photos[face])
+        self.avatar.config(image=photo)
+        self.emote_lbl.config(text=f"[{name}]")
         self.status_lbl.config(text=badge)
         self.spend_lbl.config(text=f"Claude Spend: ${self.spend:,.2f} (+${delta:.2f})")
         self._shake()
@@ -278,9 +289,11 @@ class SwarmWhipWidget:
 
     def coin_word(self) -> None:
         item = coin_neologisms(1)[0]
-        line = f"{item['word']} ({item['pos']}) — {item['definition']}"
         self._copy_clipboard(item["word"])
-        self.toast_lbl.config(text=f"Copied: {line}", bg="#17202a", fg="#7dd3fc")
+        self.toast_lbl.config(
+            text=f"Copied: {item['word']} ({item['pos']}) — {item['definition']}",
+            bg="#17202a", fg="#7dd3fc"
+        )
 
     def run(self) -> None:
         self.root.mainloop()

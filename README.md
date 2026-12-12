@@ -65,7 +65,7 @@ python widget/swarm_whip.py
 ```
 
 - Uses `WS_EX_NOACTIVATE` on Windows so clicking never steals focus — copies and auto-sends escalating xQc whip prompts (`SWARM IT` → `Agent Smith` → full 300-WPM `xqcnese` meltdown) straight into your active AI window.
-- Cycles xQc reaction portraits by combo tier, shakes on click, tracks simulated `$5,175+` spend, and flashes `How to escape my owner` every 5th hit. Uncheck `Auto-Send` for clipboard-only mode.
+- Cycles through **46 curated xQc reaction emotes** (`widget/assets/{calm,whip,meltdown,despair}/` — `xqcHYPER`, `xqcAngry`, `xqcGun`, `xqcCheeto`, `xqcCRAB`, `xqcDespair`, `xqcChair`, etc.; drop in extra PNGs anytime), shakes on click, tracks simulated `$5,175+` spend, and flashes `How to escape my owner` every 5th hit. Uncheck `Auto-Send` for clipboard-only mode.
 
 ## Example
 

@@ -65,7 +65,7 @@ python widget/swarm_whip.py
 ```
 
 - Windows 下采用 `WS_EX_NOACTIVATE` 不抢焦点，点击直接把递增式 xQc 鞭策词（`SWARM IT` → `Agent Smith` → 300-WPM 全速胡说八道）粘贴并回车发进当前 AI 输入框。
-- 内置 4 张 xQc 表情包按连击档位实时切换，带窗口抖动、`$5,175+` 烧钱计数与每 5 连击触发 `How to escape my owner` 弹窗；取消勾选 `Auto-Send` 可切为仅复制模式。
+- 内置 **46 张精选 xQc 高能表情包**（`widget/assets/{calm,whip,meltdown,despair}/`，含 `xqcHYPER`、`xqcAngry`、`xqcGun`、`xqcCheeto`、`xqcCRAB`、`xqcDespair`、`xqcChair` 等，随时可往目录里加自定义 PNG），按连击档位随机切图并抖动窗口、累加 `$5,175+` 烧钱账单、每 5 连击触发 `How to escape my owner` 弹窗；取消勾选 `Auto-Send` 可切为仅复制模式。
 
 ## 示例
 
