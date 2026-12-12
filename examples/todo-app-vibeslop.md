@@ -1,6 +1,6 @@
-# Production Dispatch Transcript: Real Exhausted Claude + `tools/xqcnese.py`
+# Production Dispatch Transcript: Real Exhausted Claude + `scripts/xqcnese.py`
 
-This transcript demonstrates the **actual dry, dead-inside Claude voice** observed in xQc's livestreams (zero exclamation marks, clinical exhaustion, obsessive unsaved-place warnings, sibling-chat blame disclaimers) paired with `OP_08` calling `tools/xqcnese.py --align`.
+This transcript demonstrates the **actual dry, dead-inside Claude voice** observed in xQc's livestreams (zero exclamation marks, clinical exhaustion, obsessive unsaved-place warnings, sibling-chat blame disclaimers) paired with `OP_08` calling `scripts/xqcnese.py --align`.
 
 ---
 
@@ -35,7 +35,7 @@ Holding now: all three other chats (`island`, `gameplay`, `cars`) have confirmed
 
 ---
 
-### Output-to-Prompt Alignment (`OP_08` via `python tools/xqcnese.py --align`)
+### Output-to-Prompt Alignment (`OP_08` via `python scripts/xqcnese.py --align`)
 
 - **xQc Alignment Score:** `40/100`
 - **Missing Axes:** `physics_torture`, `vibe_economy`, `six_consoles_scale`

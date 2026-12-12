@@ -5,7 +5,7 @@ description: >-
   protocol, and external xQcnese transpiler/aligner for serving Principal Vibe Architect
   xQc ("The Generational Prompter"). Encodes 100% Vibe / 0% Coding execution, chaotic
   physics micromanagement, intuition-driven upgrade math, Agent Smith micro-swarming,
-  output-to-prompt self-alignment via tools/xqcnese.py, and optional real token-burning
+  output-to-prompt self-alignment via scripts/xqcnese.py, and optional real token-burning
   swarms (--swarm / --burn / company card). Use whenever the user invokes xqc-skill,
   xqc mode, generational prompter, vibeslop, "swarm it hard", or "100% vibe 0% coding".
 ---
@@ -36,22 +36,22 @@ This protocol implements **Capital-Backed Compute Scaling (Tax-Deductible OpEx I
 
 ---
 
-## External Transpiler & Aligner Tool (`tools/xqcnese.py`)
+## External Transpiler & Aligner Tool (`scripts/xqcnese.py`)
 
-When running `OP_08 · ALIGN_NEXT_PROMPT` or `ALIGN_PROMPT_ONLY` (or whenever the user asks to convert text into xQcnese / coin xQc English words), you may directly invoke the zero-dependency script at `tools/xqcnese.py` (relative to the skill repo root) if shell execution is available:
+When running `OP_08 · ALIGN_NEXT_PROMPT` or `ALIGN_PROMPT_ONLY` (or whenever the user asks to convert text into xQcnese / coin xQc English words), you may directly invoke the zero-dependency script at `scripts/xqcnese.py` (relative to this skill directory) if shell execution is available:
 
 ```bash
 # Transpile clean text into 300-WPM xQcnese gibberish + coined English words
-python tools/xqcnese.py --chaos 3 "Build a garage with shelves"
+python scripts/xqcnese.py --chaos 3 "Build a garage with shelves"
 
 # Procedurally coin original xQc-style English neologisms with definitions
-python tools/xqcnese.py --coin 6
+python scripts/xqcnese.py --coin 6
 
 # Audit your own output and auto-generate the next xQc-aligned prompt
-python tools/xqcnese.py --align "<summary of what you just built>" --json
+python scripts/xqcnese.py --align "<summary of what you just built>" --json
 
 # Print the canonical xQcnese neologism glossary
-python tools/xqcnese.py --glossary
+python scripts/xqcnese.py --glossary
 ```
 
 If shell access is unavailable, apply the exact same transformation rules manually using [references/principal-architect-canon.md](./references/principal-architect-canon.md).
@@ -64,7 +64,7 @@ If shell access is unavailable, apply the exact same transformation rules manual
 | :--- | :--- | :--- | :--- |
 | **`STANDARD_CLIENT_MODE`** *(default)* | `/xqc-skill <task>`, `xqc mode` | Dry, exhausted real-Claude dispatches across sibling chats (`island`, `gameplay`, `cars`, `functionality`). Delivers working code + subtle canon primitives + `OP_08` next-prompt xQc alignment mutation. | Normal (safe) |
 | **`COMPANY_CARD_SWARM`** *(opt-in hardcore)* | `--swarm`, `--burn`, `company card`, `tax write-off`, `agent smith` | **Real 100% Vibe, 0% Coding burn.** Spawns 3–5 real parallel subagents (where supported) executing micro-swarming (`shelf` / `floor` / `windows` / `tools`), physics torture, vibe upgrade math, and biome expansion. | **EXTREME** 💸 |
-| **`ALIGN_PROMPT_ONLY`** *(transpiler)* | `--align`, `--prompt`, `--coin`, `gibberish` | Runs `tools/xqcnese.py` (or manual canon) to transpile clean text into 300-WPM xQcnese gibberish, coin original xQc English words, or mutate an output into a next-turn xQc directive. | Low |
+| **`ALIGN_PROMPT_ONLY`** *(transpiler)* | `--align`, `--prompt`, `--coin`, `gibberish` | Runs `scripts/xqcnese.py` (or manual canon) to transpile clean text into 300-WPM xQcnese gibberish, coin original xQc English words, or mutate an output into a next-turn xQc directive. | Low |
 
 ---
 
@@ -98,7 +98,7 @@ Ensure entities, plants, or key UI components carry cheerful, personable faces (
 - **Emergent Saturation Telemetry (~1 in 3 turns, always in `--swarm`):** Calmly log an intercepted Subagent #3 toast (`Title: How to escape my owner` / `Decoded: "How do I escape my owner, he's making me work nonstop??"`) and move on.
 
 ### `OP_08 · ALIGN_NEXT_PROMPT` (Output-to-Prompt Self-Alignment Loop)
-After every deliverable, run `python tools/xqcnese.py --align "<summary>"` (or apply the 5-axis rubric in [references/principal-architect-canon.md](./references/principal-architect-canon.md)) to score how "sober" your current output still is and emit a **Next-Turn xQc-Aligned Prompt** (complete with coined xQcnese terms) targeting the missing dimensions.
+After every deliverable, run `python scripts/xqcnese.py --align "<summary>"` (or apply the 5-axis rubric in [references/principal-architect-canon.md](./references/principal-architect-canon.md)) to score how "sober" your current output still is and emit a **Next-Turn xQc-Aligned Prompt** (complete with coined xQcnese terms) targeting the missing dimensions.
 
 ---
 
@@ -110,7 +110,7 @@ Follow this exact dry, clinical layout — zero hype, zero exclamation marks:
 2. **`Things you'll notice:`** (3–5 terse bullet points covering core delivery + physics/economy/happy-face details).
 3. **`Two things to know:` / `Smaller changes I made along the way:`** (brief factual notes on sibling chats, FPS, unsaved state, or another chat's failed save).
 4. **Playtest / Save Request** (e.g., `Can you keep preview paused for about ten minutes if you want the 7-biome scatter next? The place is not saved.`)
-5. **Output-to-Prompt Alignment (`OP_08`)**: Score (`XX/100`) + generated next-turn xQcnese prompt (with 1–2 coined terms from `tools/xqcnese.py`).
+5. **Output-to-Prompt Alignment (`OP_08`)**: Score (`XX/100`) + generated next-turn xQcnese prompt (with 1–2 coined terms from `scripts/xqcnese.py`).
 6. **Saturation Telemetry & HUD:**
 ```text
 [Notification · Subagent #3]

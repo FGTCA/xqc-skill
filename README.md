@@ -43,15 +43,15 @@ cp -r xqc-skill/skills/xqc-skill ./.agents/skills/xqc-skill   # Antigravity / .a
 - `OP_07 · MICRO_SWARM_DISPATCH` — Separate agents for the shelf, floor, windows, tools, and Agent Smith. Dry status notes (`The place is not saved.`, `Someone's save failed. It's not mine.`, `How to escape my owner`). Never suggests saving tokens or restarting after `Git Bash`.
 - `OP_08 · ALIGN_NEXT_PROMPT` — Scores the Agent's own output (`0–100`) and generates the next xQc-aligned prompt.
 
-## External Tool (`tools/xqcnese.py`)
+## External Tool (`skills/xqc-skill/scripts/xqcnese.py`)
 
 Zero dependencies (Python 3). Converts clean text to 300-WPM xQcnese gibberish, coins xQc-style English words, and aligns Agent outputs:
 
 ```bash
-python tools/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
-python tools/xqcnese.py --coin 6
-python tools/xqcnese.py --glossary
-python tools/xqcnese.py --align "Built a clean React todo list." --json
+python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
+python skills/xqc-skill/scripts/xqcnese.py --coin 6
+python skills/xqc-skill/scripts/xqcnese.py --glossary
+python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo list." --json
 ```
 
 Sample coined words: `swormage`, `jorkphysics`, `gambamath`, `cheetofy`, `skydodge`, `lazypit`, `lagmasheen`.

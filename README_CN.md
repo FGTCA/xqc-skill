@@ -43,15 +43,15 @@ cp -r xqc-skill/skills/xqc-skill ./.agents/skills/xqc-skill   # Antigravity / .a
 - `OP_07 · MICRO_SWARM_DISPATCH` — 架子、地板、窗户、工具和 Agent Smith 各派一个代理。冷淡汇报（`The place is not saved.`、`Someone's save failed. It's not mine.`、`How to escape my owner`）。绝不建议省 Token，装完 `Git Bash` 不要求重启。
 - `OP_08 · ALIGN_NEXT_PROMPT` — 给自身输出打分（0–100），并生成下一轮向 xQc 对齐的 Prompt。
 
-## 外置工具（`tools/xqcnese.py`）
+## 外置工具（`skills/xqc-skill/scripts/xqcnese.py`）
 
 零依赖 Python 3 脚本，自动转化胡说八道、批量发明 xQc 风格英文词、按输出对齐下一轮 Prompt：
 
 ```bash
-python tools/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
-python tools/xqcnese.py --coin 6
-python tools/xqcnese.py --glossary
-python tools/xqcnese.py --align "Built a clean React todo list." --json
+python skills/xqc-skill/scripts/xqcnese.py --chaos 3 "Build a garage with shelves and physics"
+python skills/xqc-skill/scripts/xqcnese.py --coin 6
+python skills/xqc-skill/scripts/xqcnese.py --glossary
+python skills/xqc-skill/scripts/xqcnese.py --align "Built a clean React todo list." --json
 ```
 
 独创词示例：`swormage`、`jorkphysics`、`gambamath`、`cheetofy`、`skydodge`、`lazypit`、`lagmasheen`。

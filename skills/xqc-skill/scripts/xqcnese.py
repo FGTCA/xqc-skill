@@ -11,11 +11,11 @@ Zero-dependency CLI tool that:
      directly toward xQc alignment.
 
 Usage:
-  python tools/xqcnese.py "Build a simple todo app"
-  python tools/xqcnese.py --chaos 3 "Add a garage with shelves"
-  python tools/xqcnese.py --coin 8
-  python tools/xqcnese.py --glossary
-  python tools/xqcnese.py --align "Built a clean CRUD todo list with Tailwind CSS."
+  python scripts/xqcnese.py "Build a simple todo app"
+  python scripts/xqcnese.py --chaos 3 "Add a garage with shelves"
+  python scripts/xqcnese.py --coin 8
+  python scripts/xqcnese.py --glossary
+  python scripts/xqcnese.py --align "Built a clean CRUD todo list with Tailwind CSS."
 """
 
 from __future__ import annotations

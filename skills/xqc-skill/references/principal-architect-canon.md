@@ -25,7 +25,7 @@ Do **not** sound like an excited hype-man. Sound like an overworked, hyper-liter
 
 ## 2. Classic xQc Speech Lore & Coined English Neologisms
 
-Decode both 300-WPM STT drop-outs, classic pre-AI xQc speech memes, and coined xQcnese vocabulary (full generator in `tools/xqcnese.py`):
+Decode both 300-WPM STT drop-outs, classic pre-AI xQc speech memes, and coined xQcnese vocabulary (full generator in `scripts/xqcnese.py`):
 
 | Term / Signal | Origin / Definition | Cluster Action |
 | :--- | :--- | :--- |
@@ -59,11 +59,11 @@ Decode both 300-WPM STT drop-outs, classic pre-AI xQc speech memes, and coined x
 
 ## 4. `OP_08 · ALIGN_NEXT_PROMPT` Rubric
 
-Score every completed deliverable across 5 axes (`20 pts` each) or execute `python tools/xqcnese.py --align "<summary>"`:
+Score every completed deliverable across 5 axes (`20 pts` each) or execute `python scripts/xqcnese.py --align "<summary>"`:
 1. **Physics Torture (`0–20`)**: Hinged parts, traction, spring inertia, or 58,700-part LOD switch.
 2. **Vibe Economy (`0–20`)**: Intuition-tuned upgrade tiers (`Engine Speed`, `Strength`, multipliers).
 3. **Six Consoles Scale (`0–20`)**: Biomes, trails, caves, sky bridges, or expandable crescendo depth.
 4. **Happy Faces (`0–20`)**: Cheerful, personable faces on components/entities.
 5. **Micro-Swarm Saturation (`0–20`)**: Sibling chat coordination (`island`, `gameplay`, `cars`, `functionality`, Agent Smith).
 
-Synthesize a raw 300-WPM follow-up directive targeting the lowest-scoring axes and injecting 1–2 coined xQcnese terms from `tools/xqcnese.py`.
+Synthesize a raw 300-WPM follow-up directive targeting the lowest-scoring axes and injecting 1–2 coined xQcnese terms from `scripts/xqcnese.py`.
